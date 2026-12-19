@@ -26,13 +26,13 @@ const CFG = {
 };
 /* =============================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const T=[["1","KENANGAN","Reel foto","🎞️","c1","s-memory"],["2","PESAN","Popcorn & surat","🍿","c2","s-msg"],["3","KUE","Tiup lilin","🎂","c3","s-cake"],["4","SOUNDTRACK","Lagu kita","🎧","c4","s-ost"],["5","KUIS","Seberapa kenal?","⭐","c5","s-quiz"],["6","KREDIT","Penutup","🎬","c6","s-credits"]];
-const done=new Set(); let muted=false, ac;
+const T=[["1","KENANGAN","Reel foto","🎞️","c1","s-memory"],["2","PESAN","Popcorn & surat","🍿","c2","s-msg"],["3","KUE","Tiup lilin","🎂","c3","s-cake"],["4","MEMORIES","Video kenangan","🎬","c4","s-ost"],["5","KUIS","Seberapa kenal?","⭐","c5","s-quiz"],["6","KREDIT","Penutup","🎬","c6","s-credits"]];
+const done=new Set(); let ac, muted=false;
 const song=$("#song");
 let songReady=false, songRequested=false;
 
 function sendSongMessage(type){
-  song.contentWindow.postMessage({"x-tiktok-player":true,type}, "https://www.tiktok.com");
+  song.contentWindow.postMessage({"x-tiktok-player":true,type},"https://www.tiktok.com");
 }
 function startSong(){
   songRequested=true;
@@ -40,14 +40,14 @@ function startSong(){
   sendSongMessage(muted?"mute":"unMute");
 }
 window.addEventListener("message",event=>{
-  if(event.origin!=="https://www.tiktok.com"||event.source!==song.contentWindow) return;
+  if(event.origin!=="https://www.tiktok.com"||event.source!==song.contentWindow)return;
   if(event.data&&event.data["x-tiktok-player"]&&event.data.type==="onPlayerReady"){
     songReady=true;
-    if(songRequested) startSong();
+    if(songRequested)startSong();
   }
 });
 
-function chime(f=660,d=.25){ if(muted) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(),g=ac.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(.07,ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+d);}catch(e){} }
+function chime(f=660,d=.25){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(),g=ac.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(.07,ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+d);}catch(e){} }
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
 function go(id){ $$(".scene").forEach(s=>s.classList.toggle("on",s.id===id)); $("#back").style.display=(id==="s-ticket"||id==="s-lobby")?"none":"block"; }
 
@@ -70,9 +70,26 @@ function renderLobby(){
     b.onclick=()=>enter(t[5]); g.appendChild(b);
   });
 }
-function enter(id){ chime(520); go(id); const init=({"s-memory":initMem,"s-msg":initMsg,"s-cake":initCake,"s-quiz":initQuiz,"s-credits":initCredits})[id]; if(init) init(); if(id!=="s-credits") done.add(id); }
-$("#back").onclick=()=>{go("s-lobby");renderLobby()};
-$("#snd").onclick=function(){muted=!muted;this.textContent=muted?"🔇":"🔊";if(songReady)sendSongMessage(muted?"mute":"unMute")};
+function enter(id){ chime(520); go(id); const init=({"s-memory":initMem,"s-msg":initMsg,"s-cake":initCake,"s-ost":initMemoriesVideo,"s-quiz":initQuiz,"s-credits":initCredits})[id]; if(init) init(); if(id!=="s-credits") done.add(id); }
+$("#back").onclick=()=>{pauseMemoriesVideo();go("s-lobby");renderLobby()};
+$("#snd").onclick=function(){
+  muted=!muted;
+  this.textContent=muted?"🔇":"🔊";
+  if(songReady)sendSongMessage(muted?"mute":"unMute");
+};
+
+/* memories video */
+function initMemoriesVideo(){
+  const video=$("#memoriesVideo");
+  video.onplay=()=>{if(songReady&&!muted)sendSongMessage("pause")};
+  video.onpause=()=>{if(!muted)startSong()};
+  video.onended=()=>{if(!muted)startSong()};
+  video.play().catch(()=>{});
+}
+function pauseMemoriesVideo(){
+  const video=$("#memoriesVideo");
+  if(video) video.pause();
+}
 
 /* kenangan */
 let mi=0;

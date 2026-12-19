@@ -15,7 +15,7 @@
   id="song"
   class="background-song"
   src="https://www.tiktok.com/player/v1/7398533432873127174?autoplay=1&amp;muted=1&amp;loop=1&amp;controls=0"
-  title="Lagu latar dari TikTok"
+  title="Musik latar TikTok"
   allow="autoplay; encrypted-media"
   aria-hidden="true"
   tabindex="-1"
@@ -71,10 +71,13 @@
   <p class="msg" id="cakeMsg" style="min-height:3em"></p>
 </section>
 
-<!-- 5 soundtrack -->
+<!-- 5 memories video -->
 <section class="scene" id="s-ost">
-  <h2 class="title">OFFICIAL SOUNDTRACK</h2>
-  <p class="caption" style="min-height:0">Lagu ini mengiringi kejutan dari awal sampai akhir.</p>
+  <h2 class="title">MEMORIES VIDEO</h2>
+  <video id="memoriesVideo" class="memories-video" controls playsinline preload="metadata" loop>
+    <source src="memories.mp4" type="video/mp4">
+    Browser kamu tidak mendukung pemutar video.
+  </video>
 </section>
 
 <!-- 6 kuis -->
@@ -85,7 +88,7 @@
 
 <!-- 7 kredit -->
 <section class="scene credits" id="s-credits">
-  <h1>HAPPY BIRTHDAY <span id="cName">Ridwan</span></h1>
+  <h1>HAPPY BIRTHDAY <span id="cName">Sayang</span></h1>
   <div id="cl"></div>
   <div class="row" id="crow">
     <button class="btn" id="replay">↻ Putar ulang</button><button class="btn" id="share">Bagikan</button><button class="btn" id="tolobby">Lobi</button>
