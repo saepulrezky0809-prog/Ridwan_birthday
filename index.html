@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday M Ridwan firmansyah — Premiere</title>
+<meta name="claude:search" content="Website kejutan ulang tahun bertema bioskop. Dimulai dari tiket premiere yang disobek, tirai merah terbuka, lalu lobi dengan enam teater: foto kenangan, pesan, tiup lilin, soundtrack, kuis, dan kredit penutup. Mirip undangan digital atau kartu ucapan interaktif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;1,500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="back" class="top" aria-label="Kembali ke lobi">← Lobi</button>
+<button id="snd" class="top" aria-label="Suara">🔊</button>
+<iframe
+  id="song"
+  class="background-song"
+  src="https://www.tiktok.com/player/v1/7398533432873127174?autoplay=1&amp;muted=1&amp;loop=1&amp;controls=0"
+  title="Lagu latar dari TikTok"
+  allow="autoplay; encrypted-media"
+  aria-hidden="true"
+  tabindex="-1"
+></iframe>
+
+<!-- 0 tiket -->
+<section class="scene on" id="s-ticket">
+  <div class="eyebrow">KAMU DIUNDANG KE PEMUTARAN SPESIAL</div>
+  <button class="ticket" id="ticket" aria-label="Ketuk tiket untuk merobeknya">
+    <div class="t-main">
+      <div class="t-small">ADMIT ONE</div>
+      <div class="t-big">HAPPY<br>BIRTHDAY</div>
+      <div class="t-small" style="font-weight:400;opacity:.7">Premiere khusus untuk</div>
+      <div class="t-name" id="tName">Ridwan</div>
+      <div class="t-grid">
+        <div><i>TANGGAL</i><b id="tDate">20 desember 2026</b></div><div><i>JAM</i><b>00:00</b></div>
+        <div><i>STUDIO</i><b>Studio 25</b></div><div><i>KURSI</i><b>A-25</b></div>
+      </div>
+    </div>
+    <div class="t-stub"><div class="t-admit">ADMIT<br>ONE</div><div class="barcode"></div><div class="t-small" style="font-weight:400">No. 0025</div></div>
+  </button>
+  <div class="hint">Ketuk tiket untuk merobeknya &amp; mulai lagu</div>
+</section>
+
+<!-- 1 lobi -->
+<section class="scene" id="s-lobby">
+  <div class="marquee"><h1 class="title">NOW SHOWING</h1><small>Pilih teater yang mau kamu masuki</small></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- 2 kenangan -->
+<section class="scene" id="s-memory">
+  <h2 class="title">KENANGAN</h2>
+  <div class="frame" id="mFrame"></div>
+  <p class="caption" id="mCap"></p>
+  <div><button class="btn" id="mPrev">← Sebelumnya</button><button class="btn" id="mNext">Berikutnya →</button></div>
+</section>
+
+<!-- 3 pesan -->
+<section class="scene" id="s-msg">
+  <h2 class="title">POPCORN &amp; PESAN</h2>
+  <button class="pop" id="pop" aria-label="Ketuk popcorn">🍿</button>
+  <div class="hint" id="popHint" style="margin-top:0">Ketuk popcorn-nya</div>
+  <div class="scenetag" id="msgTag" hidden></div>
+  <p class="msg" id="msgText"></p>
+</section>
+
+<!-- 4 kue -->
+<section class="scene" id="s-cake">
+  <h2 class="title">TIUP LILIN</h2>
+  <div class="cake" id="cake"><div class="layer l1"></div><div class="layer l2"></div></div>
+  <div class="hint" id="cakeHint" style="margin-top:0">Ketuk lilin satu per satu untuk memadamkannya</div>
+  <p class="msg" id="cakeMsg" style="min-height:3em"></p>
+</section>
+
+<!-- 5 soundtrack -->
+<section class="scene" id="s-ost">
+  <h2 class="title">OFFICIAL SOUNDTRACK</h2>
+  <p class="caption" style="min-height:0">Lagu ini mengiringi kejutan dari awal sampai akhir.</p>
+</section>
+
+<!-- 6 kuis -->
+<section class="scene" id="s-quiz">
+  <h2 class="title">SEBERAPA KENAL KAMU?</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- 7 kredit -->
+<section class="scene credits" id="s-credits">
+  <h1>HAPPY BIRTHDAY <span id="cName">Ridwan</span></h1>
+  <div id="cl"></div>
+  <div class="row" id="crow">
+    <button class="btn" id="replay">↻ Putar ulang</button><button class="btn" id="share">Bagikan</button><button class="btn" id="tolobby">Lobi</button>
+  </div>
+</section>
+
+<div id="curtain"><div class="cur l"></div><div class="cur r"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
