@@ -52,7 +52,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function go(id){ $$(".scene").forEach(s=>s.classList.toggle("on",s.id===id)); $("#back").style.display=(id==="s-ticket"||id==="s-lobby")?"none":"block"; }
 
 /* tiket -> tirai -> lobi */
-$("#tName").textContent=CFG.name; $("#tDate").textContent=CFG.date; $("#cName").textContent=CFG.name.toUpperCase();
+$("#tName").textContent=CFG.name; $("#tDate").textContent=CFG.date; $("#cName").textContent="SAYANG";
 document.title="Happy Birthday "+CFG.name+" — Premiere";
 $("#ticket").onclick=function(){
   if(this.classList.contains("tear")) return; startSong(); this.classList.add("tear"); chime(300,.4);
